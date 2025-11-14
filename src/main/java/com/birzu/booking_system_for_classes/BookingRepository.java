@@ -11,7 +11,7 @@ import java.util.List;
 @Repository
 public interface BookingRepository extends JpaRepository<Booking,Long>
 {
-    @Query("SELECT b FROM booking where b.room.id = :roomId AND b.startTime < :endTime AND b.endTime > :startTime")
+    @Query("SELECT b FROM Booking b where b.room.id = :roomId AND b.startTime < :endTime AND b.endTime > :startTime")
     List<Booking> findOverlappingBookings (@Param("roomId") Long roomId,
                                            @Param("startTime") LocalDateTime startTime,
                                            @Param("endTime") LocalDateTime endTime);

@@ -14,7 +14,7 @@ public class AppUserService
         this.appUserRepository = appUserRepository;
     }
 
-    public List<AppUser> findAll()
+    public List<AppUser> findAllUsers()
     {
         return appUserRepository.findAll();
     }
