@@ -1,0 +1,18 @@
+package com.birzu.booking_system_for_classes;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Repository
+public interface BookingRepository extends JpaRepository<Booking,Long>
+{
+    @Query("SELECT b FROM booking where b.room.id = :roomId AND b.startTime < :endTime AND b.endTime > :startTime")
+    List<Booking> findOverlappingBookings (@Param("roomId") Long roomId,
+                                           @Param("startTime") LocalDateTime startTime,
+                                           @Param("endTime") LocalDateTime endTime);
+}
